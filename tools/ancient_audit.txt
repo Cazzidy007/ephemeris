@@ -1,0 +1,135 @@
+NEITHER                01-20   -331  t  Alexandria
+NEITHER                03-27   -196  k  Rosetta Stone
+NEITHER                05-22   -334  t  Battle of the Granicus
+NEITHER                08-16   -605  k  Nebuchadnezzar II
+NEITHER                08-25    357  t  Battle of Strasbourg
+NEITHER                08-27   -413  k  Sicilian Expedition
+NEITHER                08-27   -479  t  Battle of Plataea
+NEITHER                10-29   -539  k  Cyrus the Great
+article                05-31  -1279  t  Ramesses II
+article                06-11   -323  k  Death of Alexander the Great
+article                07-18     64  k  Great Fire of Rome
+article                07-20   -356  t  Alexander the Great
+article                07-30   -101  k  Battle of Vercellae
+article                09-20   -331  k  Battle of Gaugamela
+article                09-22   1968  k  Abu Simbel
+article                09-29   -522  k  Darius the Great
+article                10-07   -562  k  Nebuchadnezzar II
+article                11-01    -82  k  Battle of the Colline Gate (82 BC)
+article                11-05   -333  k  Battle of Issus
+both                   01-01    -45  k  Julian calendar
+both                   01-03   -106  k  Cicero
+both                   01-10    -49  t  Crossing the Rubicon
+both                   01-16    -27  k  Augustus
+both                   01-17    395  k  Theodosius I
+both                   01-24     41  k  Caligula
+both                   01-28     98  t  Trajan
+both                   01-30     -9  k  Ara Pacis
+both                   02-04    211  k  Septimius Severus
+both                   02-23    303  k  Diocletianic Persecution
+both                   02-26   -747  k  Nabonassar
+both                   02-27    380  k  Edict of Thessalonica
+both                   02-28   -202  k  Emperor Gaozu of Han
+both                   03-07    161  k  Marcus Aurelius
+both                   03-10   -241  k  Battle of the Aegates
+both                   03-15    -44  k  Assassination of Julius Caesar
+both                   03-16   -597  k  Siege of Jerusalem (597 BC)
+both                   03-17    -45  k  Battle of Munda
+both                   03-28    193  k  Pertinax
+both                   03-29   1974  k  Terracotta Army
+both                   04-06    -46  k  Battle of Thapsus
+both                   04-08   1820  k  Venus de Milo
+both                   04-16  -1457  t  Battle of Megiddo (15th century BC)
+both                   04-21   -753  t  Founding of Rome
+both                   04-25   -404  t  Peloponnesian War
+both                   04-26    121  k  Marcus Aurelius
+both                   04-28    224  k  Battle of Hormozdgan
+both                   05-11    330  k  Constantinople
+both                   05-17   1902  k  Antikythera mechanism
+both                   05-20    325  t  First Council of Nicaea
+both                   05-22    337  k  Constantine the Great
+both                   05-26   1954  k  Khufu ship
+both                   05-28   -585  k  Eclipse of Thales
+both                   06-02    455  k  Sack of Rome (455)
+both                   06-09     68  k  Nero
+both                   06-13    313  k  Edict of Milan
+both                   06-15   -763  k  Assyrian eclipse
+both                   06-20    451  t  Battle of the Catalaunian Plains
+both                   06-21   -217  k  Battle of Lake Trasimene
+both                   06-22   -168  k  Battle of Pydna
+both                   06-22   -217  k  Battle of Raphia
+both                   06-26    363  k  Julian (emperor)
+both                   07-01   1952  k  Linear B
+both                   07-10    138  k  Hadrian
+both                   07-21    365  k  365 Crete earthquake
+both                   07-25    306  k  Constantine the Great
+both                   08-01    -30  k  Mark Antony
+both                   08-02    -47  k  Battle of Zela (47 BC)
+both                   08-02   -216  k  Battle of Cannae
+both                   08-09    -48  k  Battle of Pharsalus
+both                   08-09    378  k  Battle of Adrianople
+both                   08-11    117  k  Hadrian
+both                   08-11  -3114  k  Mesoamerican Long Count calendar
+both                   08-12    -30  t  Death of Cleopatra
+both                   08-19     14  k  Augustus
+both                   08-24     79  t  Eruption of Mount Vesuvius in 79 AD
+both                   08-24    394  k  Graffito of Esmet-Akhom
+both                   08-24    410  k  Sack of Rome (410)
+both                   08-28    430  k  Augustine of Hippo
+both                   09-02    -31  k  Battle of Actium
+both                   09-04    476  k  Romulus Augustulus
+both                   09-06    394  k  Battle of the Frigidus
+both                   09-11      9  t  Battle of the Teutoburg Forest
+both                   09-12   -490  t  Battle of Marathon
+both                   09-12   1940  k  Lascaux
+both                   09-18     96  k  Domitian
+both                   09-18    324  k  Battle of Chrysopolis
+both                   09-19   1991  k  Ötzi
+both                   09-21    -19  k  Virgil
+both                   09-23    -63  k  Augustus
+both                   09-28    -48  k  Pompey
+both                   09-28   -551  t  Confucius
+both                   10-01   -331  k  Battle of Gaugamela
+both                   10-03    -42  k  Battle of Philippi
+both                   10-06    -69  k  Battle of Tigranocerta
+both                   10-06   -105  k  Battle of Arausio
+both                   10-08    451  k  Council of Chalcedon
+both                   10-13     54  k  Claudius
+both                   10-15    -70  k  Virgil
+both                   10-16   1817  t  Tomb of Seti I
+both                   10-23    -42  k  Battle of Philippi
+both                   10-28    312  k  Battle of the Milvian Bridge
+both                   11-04   1922  k  Discovery of the tomb of Tutankhamun
+both                   11-20    284  k  Diocletian
+both                   11-27     -8  k  Horace
+both                   11-27    -43  k  Second Triumvirate
+both                   12-06   1912  k  Nefertiti Bust
+both                   12-07    -43  k  Cicero
+both                   12-08    -65  k  Horace
+both                   12-21     69  k  Vespasian
+both                   12-25    274  t  Sol Invictus
+both                   12-31    192  k  Commodus
+both                   12-31    406  t  Crossing of the Rhine
+day page               02-16   1923  k  Tomb of Tutankhamun
+day page               02-22      0  k  Abu Simbel
+day page               03-23   1900  k  Knossos
+day page               04-14     70  t  Siege of Jerusalem (70 CE)
+day page               04-21    248  t  Philip the Arab
+day page               04-24  -1479  t  Thutmose III
+day page               06-22   -207  t  Battle of the Metaurus
+day page               07-12   -100  t  Julius Caesar
+day page               07-15   1799  t  Rosetta Stone
+day page               07-19      0  t  Sothic cycle
+day page               08-02   -338  t  Battle of Chaeronea (338 BC)
+day page               08-03   -431  k  Pericles
+day page               09-27   1822  k  Decipherment of ancient Egyptian scripts
+day page               10-11   1871  k  Heinrich Schliemann
+day page               10-12   -539  k  Fall of Babylon
+day page               10-19    439  k  Vandal Kingdom
+day page               10-19   -202  t  Battle of Zama
+day page               11-08   1977  k  Vergina
+day page               11-26   1922  k  Discovery of the tomb of Tutankhamun
+day page               11-30   1876  t  Mask of Agamemnon
+day page               12-03   1872  k  George Smith (Assyriologist)
+day page               12-05    -63  k  Catilinarian conspiracy
+day page               12-16    533  t  Digest (Roman law)
