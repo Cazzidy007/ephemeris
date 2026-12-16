@@ -1,8 +1,6 @@
 name: Rebuild history data
 on:
   workflow_dispatch:
-  push:
-    paths: ["tools/build_onthisday.py", "ephemeris/data/ancient.psv", "ephemeris/data/ancient_season.psv"]
 permissions:
   contents: write
 concurrency: history

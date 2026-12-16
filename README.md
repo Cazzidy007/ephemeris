@@ -20,6 +20,8 @@ A morning email about what today means: in the sky, in four faiths, in living cu
 
 ## How accuracy is handled
 
+The history file holds 14,292 events that passed the two-article check.
+
 No AI writes the daily email. Every line is computed or comes from a table in this repo that you can read and correct.
 
 - **Checked against outsiders.** `tests/` compares 12 years of Jewish dates with Hebcal and 12 years of Catholic dates with Romcal. The Alavi Bohra calendar is checked against 16 dated events on alavibohra.org.
@@ -50,7 +52,7 @@ python -m pytest
 
 ## Add or fix an entry
 
-The files in `ephemeris/data` are plain text, one entry a line, with the columns named at the top. Editing the ancient tables on GitHub rebuilds the history data and rewrites `tools/ancient_audit.txt`, which shows how each date compares with Wikipedia.
+The files in `ephemeris/data` are plain text, one entry a line, with the columns named at the top. To refresh the Wikipedia data, run the **Rebuild history data** action (about 25 minutes). It also rewrites `tools/ancient_audit.txt`, which compares every date in the ancient table with Wikipedia.
 
 ## Credits
 

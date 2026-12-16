@@ -10,7 +10,7 @@ from .core import DATA, Item, rows
 
 # Wikipedia day pages list many crashes and shootings. They are rarely what a day is remembered for.
 _MINOR = re.compile(r"\b(crash\w*|flight \d|airlines?|shooting|gunman|hijack\w*|football|rugby|baseball|cricket|premier league|"
-                    r"episode|album|box office|F\.C\.|FA Cup|stadium|championship|derail\w*)\b", re.I)
+                    r"episode|album|box office|election of pope|foot ball|club|F\.C\.|FA Cup|stadium|championship|derail\w*)\b", re.I)
 
 
 @lru_cache(None)
@@ -66,11 +66,13 @@ def history(d: date, limit: int = 6) -> list[Item]:
             continue
         if any(abs(e["y"]) == abs(p.year) for p in exact):
             continue
-        w = 24 + min(e["n"] * (1 if e.get("l", 1) else .2), 130) * 0.38
+        # Above 130 languages the article is a whole country or city, not an event
+        reach = (e["n"] if e["n"] <= 130 else 50) * (1 if e.get("l", 1) else .2)
+        w = 24 + reach * 0.38
         w += 12 if e["y"] < 500 else 8 if e["y"] < 1500 else 3 if e["y"] < 1800 else 0
         w -= 14 if _MINOR.search(e["t"]) else 0
-        w -= 10 if e["y"] >= 2000 else 0
-        w -= min(12, 2 * (e.get("s", 1) - 1))  # article is about something broader than the event
+        w -= 16 if e["y"] >= 2000 else 0
+        w -= 0 if e.get("l", 1) else min(12, 2 * (e.get("s", 1) - 1))  # article is about something broader than the event
         w -= max(0, len(e["t"]) - 220) / 12
         # "World War II: Battle of X: The fleet..." keeps only the sentence
         body = re.sub(r"^(?:[^:.]{3,70}: ){1,3}(?=[A-Z])", "", e["t"])
