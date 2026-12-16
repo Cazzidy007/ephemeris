@@ -1,0 +1,7 @@
+astronomy-engine==2.1.19
+lunar-python>=1.4
+numpy>=2
+pillow>=11
+pyluach>=2.2
+python-dateutil>=2.9
+tzdata

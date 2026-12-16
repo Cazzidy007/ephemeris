@@ -1,0 +1,6 @@
+# Where you are. Sets rise and set times, visible planets and what counts as "today".
+[place]
+name = "Austin"
+latitude = 30.2672
+longitude = -97.7431
+timezone = "America/Chicago"

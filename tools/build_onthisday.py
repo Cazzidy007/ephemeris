@@ -128,12 +128,15 @@ def main():
         for e in es:
             for l in e["links"]:
                 want_dates.setdefault(l, set()).add((m, d, e["y"]))
-    confirmed, real = {}, {}
+    confirmed, real, opening = {}, {}, {}
     for i in range(0, len(wanted), 40):
         for k, (title, text) in wikitext(wanted[i:i + 40]).items():
             hits = {x for x in want_dates[k] if says_date(text, *x)}
             if hits:
                 confirmed[k], real[k] = hits, title
+                # An article about the event gives its date in the infobox or opening lines.
+                top = text[:text.find("\n==")] if "\n==" in text else text
+                opening[k] = {x for x in hits if says_date(top, *x)}
         if i % 2000 == 0:
             print(f"  articles {i}/{len(wanted)}", flush=True)
 
@@ -150,9 +153,10 @@ def main():
             if not ok or len(e["t"]) < 25:
                 continue
             # Prefer the article about the event itself: few other dates of ours point at it.
-            best = min(ok, key=lambda l: (len(want_dates[l]), -langs.get(real[l], 0)))
-            rows.append({"y": e["y"], "t": e["t"], "a": real[best], "n": langs.get(real[best], 0), "s": len(want_dates[best])})
-        rows.sort(key=lambda r: -r["n"])
+            about = [l for l in ok if (m, d, e["y"]) in opening[l]]
+            best = min(about or ok, key=lambda l: (len(want_dates[l]), -langs.get(real[l], 0)))
+            rows.append({"y": e["y"], "t": e["t"], "a": real[best], "n": langs.get(real[best], 0), "s": len(want_dates[best]), "l": int(bool(about))})
+        rows.sort(key=lambda r: -r["n"] * (1 if r["l"] else .2))
         early = [r for r in rows if r["y"] < 1500]
         late = [r for r in rows if r["y"] >= 1500][:PER_DAY - min(len(early), 15)]
         out[f"{m:02d}-{d:02d}"] = sorted(early[:15] + late, key=lambda r: r["y"])
