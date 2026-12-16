@@ -1,0 +1,32 @@
+# Athenian festivals. key = month index-day (1=Hekatombaion, roughly July) | weight | title | deity | text
+1-12|45|Kronia|Kronos|Masters and slaves dined together after the harvest.
+1-16|40|Synoikia|Athena|Marked the union of Attica under Theseus.
+1-28|75|Panathenaia|Athena|The great procession brought Athena her new robe. It is the one carved on the Parthenon frieze.
+3-5|30|Genesia|The dead|State festival of the ancestors.
+3-6|45|Artemis Agrotera|Artemis|Five hundred goats were offered in thanks for Marathon.
+3-15|60|Eleusinian Mysteries begin|Demeter and Persephone|Initiates gathered in Athens for the most secret rite in Greece.
+3-16|50|To the sea, initiates|Demeter and Persephone|Candidates bathed in the sea, each with a piglet.
+3-19|60|Procession to Eleusis|Demeter and Persephone|Crowds walked the Sacred Way by torchlight.
+3-20|60|The Mysteries at Eleusis|Demeter and Persephone|Nights in the Telesterion that no initiate ever described.
+4-7|45|Pyanopsia|Apollo|A boiled bean stew, and olive boughs hung on doors.
+4-11|55|Thesmophoria|Demeter|Three days closed to men, for sowing and fertility.
+4-12|50|Thesmophoria, the fast|Demeter|
+4-13|50|Thesmophoria, fair birth|Demeter|
+4-30|40|Chalkeia|Athena and Hephaistos|Feast of bronze workers. The loom was set for Athena's new robe.
+6-8|40|Poseidonia|Poseidon|The month carries his name.
+6-26|40|Haloa|Demeter and Dionysos|Women feasted at Eleusis on the threshing floors.
+7-12|50|Lenaia|Dionysos|Winter festival of comedy. Aristophanes won here with the Acharnians in 425 BC.
+7-27|30|Theogamia|Zeus and Hera|The sacred marriage, and a favored season for weddings.
+8-11|55|Anthesteria, Jar Opening|Dionysos|The new wine was tasted.
+8-12|55|Anthesteria, the Pitchers|Dionysos|A silent drinking contest, as Orestes was once made to drink alone.
+8-13|50|Anthesteria, the Pots|Hermes of the Underworld|The dead walked the city until told to leave.
+8-23|30|Diasia|Zeus Meilichios|Cakes in the shape of animals for Zeus of the underworld.
+9-10|65|City Dionysia|Dionysos|The festival that staged Aeschylus, Sophocles and Euripides.
+9-11|45|City Dionysia|Dionysos|Days of tragedy and comedy in the theatre under the Acropolis.
+10-16|45|Mounichia|Artemis|Cakes ringed with lights were carried to Artemis at the full moon.
+11-6|40|Thargelia|Apollo|The city drove out its scapegoats.
+11-7|45|Thargelia|Apollo|First fruits were offered on Apollo's birthday.
+11-19|35|Bendideia|Bendis|A torch race on horseback at Piraeus, where Plato opens the Republic.
+11-25|40|Plynteria|Athena|The old statue was washed. The city thought the day unlucky, and Alcibiades sailed home on it in 407 BC.
+12-12|35|Skira|Athena and Demeter|A procession under a great white parasol.
+12-14|35|Bouphonia|Zeus|An ox was killed and the knife was tried for murder.

@@ -1,0 +1,23 @@
+name: Rebuild history data
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/build_onthisday.py", "ephemeris/data/ancient.psv", "ephemeris/data/ancient_season.psv"]
+permissions:
+  contents: write
+concurrency: history
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -u tools/build_onthisday.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ephemeris/data/onthisday.json tools/ancient_audit.txt
+          git diff --cached --quiet || git commit -m "Rebuild cross-checked history data"
+          git pull --rebase && git push
