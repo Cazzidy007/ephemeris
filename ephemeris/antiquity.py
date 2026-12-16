@@ -1,13 +1,13 @@
 """Gods and feasts of Rome, Athens, Babylon and Egypt on this day.
 
-Rome used fixed dates, so those are firm. Athens and Babylon used the Moon: the day
+Roman feasts sit on fixed dates of the Julian calendar, now 13 days behind ours. Athens and Babylon used the Moon: the day
 is rebuilt from the computed first crescent and can be off by a day or so. Egypt is
 placed by the fixed Alexandrian year, which the Coptic church still uses."""
 from __future__ import annotations
 
 from datetime import date, timedelta
 
-from .calendars import attic, babylonian, coptic, roman_day
+from .calendars import attic, babylonian, coptic, julian, roman_day
 from .core import Item, find, rows
 
 REBUILT = "reconstructed date"
@@ -16,7 +16,13 @@ EGYPT_NAMES = ["Thoth", "Paophi", "Hathyr", "Khoiak", "Tybi", "Mecheir", "Phamen
                "Pachons", "Payni", "Epiphi", "Mesore"]
 
 
+def roman_civil(d: date) -> date:
+    """Today's date in the calendar Rome used, the Julian."""
+    return date(*julian(d))
+
+
 def rome(d: date) -> Item:
+    d = roman_civil(d)
     found = find("roman", f"{d:%m-%d}")
     if found:
         r = found[0]

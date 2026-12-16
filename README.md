@@ -15,7 +15,7 @@ A morning email about what today means: in the sky, in four faiths, in living cu
 | Sky | Phases, eclipses, solstices, meteor showers, conjunctions, planets in view | Astronomy Engine |
 | Faith | Jewish, Catholic (US), Orthodox (new and old calendar), Alavi Bohra | Computed calendars and the feast tables in `ephemeris/data` |
 | Living traditions | Chinese, Japanese, Korean, Vietnamese, Persian, Greek, Buddhist | Computed and fixed dates |
-| Ancient gods | Rome, Athens, Egypt, Babylon and Sumer | Roman dates are fixed. The others are reconstructions |
+| Ancient gods | Rome, Athens, Egypt, Babylon and Sumer | Roman feasts by the Julian calendar. The others are reconstructions |
 | On this day | Up to six events, ancient ones first | A hand-written ancient table, plus Wikipedia |
 
 ## How accuracy is handled
@@ -28,7 +28,7 @@ No AI writes the daily email. Every line is computed or comes from a table in th
 - **Two articles must agree.** A Wikipedia event is kept only if the day page lists it and a linked article states the same full date.
 - **Doubt is shown.** Disputed dates say "traditional date". Events with no known day say so, for example "in the autumn of 218 BC". Athens and Babylon carry an asterisk, since their months began when someone saw the crescent.
 
-Known limits: Egyptian feasts are placed by the later, fixed Alexandrian year. Orthodox entries follow Greek use and local calendars differ. Hindu festivals are not included apart from two harvest feasts.
+Known limits: Roman feasts are placed by the Julian calendar, so Saturnalia (17 December) falls on 30 December of ours. Historical events keep the date historians quote. Egyptian feasts are placed by the later, fixed Alexandrian year. Orthodox entries follow Greek use and local calendars differ. Hindu festivals are not included apart from two harvest feasts.
 
 ## Set it up (about five minutes)
 

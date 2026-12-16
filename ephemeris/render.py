@@ -144,7 +144,7 @@ body{{margin:0;padding:0;-webkit-text-size-adjust:100%;}} img{{display:block;bor
 {_section("Coming up", OCHRE, ahead) if ahead else ""}
 <tr><td class="pad" style="padding:24px 34px 30px;font:14px/1.5 {SANS};color:{SOFT};">
 <div style="border-top:1px solid {LINE};padding-top:14px;">* Athens and Babylon counted from the first sight of the crescent. Their dates here are computed and can be off by a day. Egyptian feasts follow the later fixed calendar.
-Jewish and Muslim days began at sunset last night. Events before 1582 use the Julian calendar.<br>
+Jewish and Muslim days began at sunset last night. Roman feasts follow the Julian calendar, now 13 days behind ours. Historical events before 1582 keep the Julian day and month that historians quote, so Caesar is remembered on 15 March.<br>
 Moon, Sun and planets are computed for {e(ed.place.name)}. Modern history is from Wikipedia, CC BY-SA 4.0, and only where two articles agree on the date.</div>
 </td></tr></table></td></tr></table></body></html>"""
     return page

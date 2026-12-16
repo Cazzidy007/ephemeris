@@ -63,7 +63,7 @@ def nine_calendars(d: date) -> list[tuple[str, str, bool]]:
             ("Coptic", f"{cd} {COPTIC_MONTHS[cm - 1]} {cy}", False),
             ("Chinese", f"{'Leap month' if leap else 'Month'} {lm}, day {ld}", False),
             ("Persian", f"{pd} {PERSIAN_MONTHS[pm - 1]} {py}", False),
-            ("Roman", roman_day(d), False),
+            ("Roman", roman_day(antiquity.roman_civil(d)), False),
             ("Athenian", f"{ad} {am}", True),
             ("Babylonian", f"{bd} {bm}", True)]
 

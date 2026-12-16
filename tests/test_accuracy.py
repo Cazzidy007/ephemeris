@@ -97,6 +97,12 @@ def test_coptic_julian_roman():
         assert C.roman_day(date(*d)) == r
 
 
+def test_roman_feasts_follow_the_julian_calendar():
+    assert antiquity.rome(date(2026, 12, 30)).title == "Saturnalia"
+    assert antiquity.rome(date(2026, 12, 17)).title != "Saturnalia"
+    assert antiquity.rome(date(2027, 3, 28)).title == "Anna Perenna"  # Ides of March, Julian
+
+
 def test_sky_against_published_times():
     """Published solstice and eclipse dates, in US Central time."""
     by = lambda *d: " ".join(f"{i.title} {i.text}" for i in sky.events(date(*d), AUSTIN))
