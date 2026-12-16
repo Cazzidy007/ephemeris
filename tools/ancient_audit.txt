@@ -1,11 +1,8 @@
 NEITHER                01-20   -331  t  Alexandria
-NEITHER                03-27   -196  k  Rosetta Stone
-NEITHER                05-22   -334  t  Battle of the Granicus
-NEITHER                08-16   -605  k  Nebuchadnezzar II
-NEITHER                08-25    357  t  Battle of Strasbourg
-NEITHER                08-27   -413  k  Sicilian Expedition
-NEITHER                08-27   -479  t  Battle of Plataea
-NEITHER                10-29   -539  k  Cyrus the Great
+NEITHER                03-27   -196  k  Rosetta Stone decree
+NEITHER                08-16   -605  k  Nabopolassar
+NEITHER                10-29   -539  k  Fall of Babylon
+NEITHER (article missing) 08-27   -413  k  Second Battle of Syracuse
 article                05-31  -1279  t  Ramesses II
 article                06-11   -323  k  Death of Alexander the Great
 article                07-18     64  k  Great Fire of Rome
@@ -132,4 +129,4 @@ day page               11-26   1922  k  Discovery of the tomb of Tutankhamun
 day page               11-30   1876  t  Mask of Agamemnon
 day page               12-03   1872  k  George Smith (Assyriologist)
 day page               12-05    -63  k  Catilinarian conspiracy
-day page               12-16    533  t  Digest (Roman law)
+day page               12-16    533  k  Digest (Roman law)
