@@ -10,7 +10,7 @@ from .core import DATA, Item, rows
 
 # Wikipedia day pages list many crashes and shootings. They are rarely what a day is remembered for.
 _MINOR = re.compile(r"\b(crash\w*|flight \d|airlines?|shooting|gunman|hijack\w*|football|rugby|baseball|cricket|premier league|"
-                    r"episode|album|box office|derail\w*)\b", re.I)
+                    r"episode|album|box office|F\.C\.|FA Cup|stadium|championship|derail\w*)\b", re.I)
 
 
 @lru_cache(None)
@@ -61,6 +61,9 @@ def history(d: date, limit: int = 6) -> list[Item]:
         picks.append(i)
     pool = []
     for e in _wiki().get(f"{d:%m-%d}", []):
+        # A hole left by a Wikipedia template, such as a missing measurement
+        if " ," in e["t"] or "( " in e["t"] or "()" in e["t"]:
+            continue
         if any(abs(e["y"]) == abs(p.year) for p in exact):
             continue
         w = 24 + min(e["n"] * (1 if e.get("l", 1) else .2), 130) * 0.38

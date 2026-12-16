@@ -41,13 +41,27 @@ def _row(label: str, title: str, text: str, color: str, note: str = "", sub: str
     if link:
         t = f'<a href="{escape(link)}" style="color:{INK};text-decoration:underline;text-decoration-color:{STAR};text-underline-offset:3px;">{t}</a>'
     size = f"font:bold 21px/1.15 {SERIF}" if big else f"font:bold 15px/1.4 {SANS}"
+    if not title:  # a plain sentence, with its article linked inside
+        body = f'<div style="font:17px/1.45 {SANS};color:{INK};">{text}</div>'
+        head = ""
+    else:
+        body = f'<div style="font:16px/1.45 {SANS};color:{SOFT};padding-top:1px;">{e(text)}</div>' if text else ""
+        head = f'<div style="font:bold 17px/1.35 {SANS};color:{INK};">{t}{_note(note, OCHRE)}</div>'
     subline = f'<div class="sub" style="font:13px/1.3 {SANS};color:{SOFT};padding-top:2px;">{e(sub)}</div>' if sub else ""
-    body = f'<div style="font:16px/1.45 {SANS};color:{SOFT};padding-top:1px;">{e(text)}</div>' if text else ""
     border = "" if last else f"border-bottom:1px solid {LINE};"
     return f"""<tr>
 <td class="lab" width="124" valign="top" style="width:124px;padding:10px 12px 10px 0;{border}{size};color:{color};">{e(label)}{subline}</td>
-<td class="val" valign="top" style="padding:9px 0 10px;{border}"><div style="font:bold 17px/1.35 {SANS};color:{INK};">{t}{_note(note, OCHRE)}</div>{body}</td>
+<td class="val" valign="top" style="padding:9px 0 10px;{border}">{head}{body}</td>
 </tr>"""
+
+
+def _linked(i: Item) -> str:
+    a = f'<a href="{escape(i.link)}" style="color:{INK};text-decoration:underline;text-decoration-color:{STAR};text-underline-offset:3px;">'
+    sentence, name = e(i.text), e(i.title)
+    at = sentence.lower().find(name.lower())
+    if at < 0:
+        return f"{sentence} {a}{name}</a>"
+    return f"{sentence[:at]}{a}{sentence[at:at + len(name)]}</a>{sentence[at + len(name):]}"
 
 
 def _rows(items: list[Item], color: str) -> str:
@@ -83,7 +97,7 @@ def html(ed: Edition, image_src: str = "cid:moon") -> str:
     first, _, rest = sun.partition(". ")
     sky += _row("Sun", first, rest, LAPIS) + _row("Planets", *_split(planets), LAPIS) + _row("Moon ahead", quarters, "", LAPIS, last=True)
 
-    hist = "".join(_row(year_label(i.year), i.title, "" if same(i) else i.text, LAPIS, i.note,
+    hist = "".join(_row(year_label(i.year), "" if i.tradition == "History" else i.title, _linked(i) if i.tradition == "History" else "" if same(i) else i.text, LAPIS, i.note,
                         sub="" if i.year == 0 else f"{years_ago(i.year, d.year):,} years ago", link=i.link, last=n == len(ed.history) - 1, big=True)
                    for n, i in enumerate(ed.history))
     ahead = "".join(_row(f"{w:%a} {w.day} {w:%b}", i.title, "", OCHRE, "" if i.tradition in ("Sky", "Ancient", "History") else i.tradition, last=n == len(ed.ahead) - 1) for n, (w, i) in enumerate(ed.ahead))
@@ -153,6 +167,6 @@ def text(ed: Edition) -> str:
     out += ["", f"THE SKY OVER {ed.place.name.upper()}"] + [f"  {i.title}. {i.text}" for i in ed.sky] + [f"  {s}" for s in ed.sky_lines]
     for name, items in (("FAITH", ed.faith), ("LIVING TRADITIONS", ed.culture), ("GODS OF THE ANCIENT WORLD", ed.antiquity)):
         out += ["", name] + [f"  {i.tradition}: {i.title.rstrip('.')}. {i.text}" for i in items]
-    out += ["", "ON THIS DAY"] + [f"  {year_label(i.year)}: {i.title}. {i.text}{f' ({i.note})' if i.note else ''}" for i in ed.history]
+    out += ["", "ON THIS DAY"] + [f"  {year_label(i.year)}: {'' if i.tradition == 'History' else i.title.rstrip('.') + '. '}{i.text}{f' ({i.note})' if i.note else ''}" for i in ed.history]
     out += ["", "COMING UP"] + [f"  {w:%a} {w.day} {w:%b}: {i.title} ({i.tradition})" for w, i in ed.ahead]
     return tidy("\n".join(out)) + "\n"

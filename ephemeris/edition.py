@@ -133,7 +133,9 @@ def everything(d: date, place: Place) -> list[Item]:
     """All dated items, strongest first. Used for the lead and for the look ahead."""
     items = sky.events(d, place) + faith.jewish(d) + faith.catholic(d) + faith.orthodox(d) + faith.bohra(d) + culture.culture(d)
     items += antiquity.ancient_feasts(d) + [i for i in history.history(d) if not i.note.startswith(("in ", "around", "about", "early", "late", "at "))]
-    return sorted(items, key=lambda i: -i.weight)
+    # Feasts, sky events and the curated ancient table outrank Wikipedia for the headline.
+    rank = lambda i: min(i.weight - 14, 46) if i.tradition == "History" else i.weight + (4 if i.tradition == "Ancient" else 0)
+    return sorted(items, key=lambda i: -rank(i))
 
 
 def look_ahead(d: date, place: Place, days: int = 10, limit: int = 5) -> list[tuple[date, Item]]:
@@ -142,8 +144,10 @@ def look_ahead(d: date, place: Place, days: int = 10, limit: int = 5) -> list[tu
         n = d + k * DAY
         taken = 0
         for i in everything(n, place):
-            if i.weight < 60 or taken == 2:
+            if taken == 2:
                 break
+            if i.weight < 60 or i.tradition == "History":
+                continue
             if i.title in seen or (i.title == "Nativity of Christ" and "Christmas" in seen):
                 continue
             seen.add(i.title)
