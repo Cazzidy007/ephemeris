@@ -1,7 +1,12 @@
 name: Daily email
 on:
   schedule:
-    - cron: "17 11 * * *"   # 5:17 am in Austin in winter, 6:17 am in summer. GitHub can run late.
+    # GitHub often starts these hours late or skips one, so there are several. Only the first one of the day sends.
+    - cron: "17 11 * * *"   # 5:17 am in Austin in winter, 6:17 am in summer
+    - cron: "13 12 * * *"
+    - cron: "49 12 * * *"
+    - cron: "19 13 * * *"
+    - cron: "29 14 * * *"
   workflow_dispatch:
     inputs:
       day:
@@ -9,12 +14,14 @@ on:
         required: false
 permissions:
   contents: write
+concurrency: daily-email
 jobs:
   send:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}   # always the newest last-sent.txt
       - uses: actions/setup-python@v5
         with: {python-version: "3.13", cache: pip}
       - run: pip install -q -r requirements.txt
@@ -29,13 +36,11 @@ jobs:
             echo "::warning::No email sent. Add the EMAIL_USER and EMAIL_APP_PASSWORD secrets first (see README)."
             exit 0
           fi
-          python -m ephemeris send "$DAY"
-      - name: Keep the schedule alive
-        # GitHub stops schedules in public repos after 60 days without a commit.
-        if: github.event_name == 'schedule'
+          if [ -n "$DAY" ]; then python -m ephemeris send "$DAY"; else python -m ephemeris daily; fi
+      - name: Remember that today is done
+        # Stops a second email if several runs start. The daily commit also keeps GitHub from pausing the schedule.
         run: |
-          case "$(date -u +%d)" in 01|15) ;; *) exit 0 ;; esac
-          date -u +%F > .github/last-run
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/last-run && git commit -m "Keep the daily schedule active" && git pull --rebase && git push
+          git add last-sent.txt 2>/dev/null || exit 0
+          git diff --cached --quiet || (git commit -m "Sent $(cat last-sent.txt)" && git pull --rebase && git push)

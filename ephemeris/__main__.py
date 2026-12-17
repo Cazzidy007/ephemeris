@@ -1,5 +1,6 @@
 """python -m ephemeris preview [YYYY-MM-DD]   writes out/YYYY-MM-DD.html and opens it
-   python -m ephemeris send [YYYY-MM-DD]      emails it"""
+   python -m ephemeris send [YYYY-MM-DD]      emails it
+   python -m ephemeris daily                  emails today's, unless it already went out"""
 from __future__ import annotations
 
 import base64
@@ -16,6 +17,8 @@ from .core import load_place
 from .edition import Edition, build
 from .moonart import header
 from .render import html, text
+
+SENT = Path(__file__).resolve().parent.parent / "last-sent.txt"
 
 
 def message(ed: Edition, image: bytes, sender: str, to: list[str]) -> EmailMessage:
@@ -43,14 +46,20 @@ def send(ed: Edition, image: bytes) -> None:
 
 def main(argv: list[str]) -> None:
     command = argv[0] if argv else "preview"
-    if command not in ("preview", "send"):
+    if command not in ("preview", "send", "daily"):
         sys.exit(__doc__)
     place = load_place()
     day = date.fromisoformat(argv[1]) if len(argv) > 1 and argv[1] else datetime.now(place.tz).date()
+    if command == "daily" and SENT.exists() and SENT.read_text().strip() == str(day):
+        return print(f"Already sent for {day}.")
     ed = build(day, place)
     image = header(ed.moon.angle, ed.moon.lit)
     if command == "send":
         return send(ed, image)
+    if command == "daily":
+        send(ed, image)
+        SENT.write_text(f"{day}\n")
+        return None
     out = Path("out")
     out.mkdir(exist_ok=True)
     f = out / f"{day}.html"

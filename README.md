@@ -39,7 +39,7 @@ Known limits: Roman feasts are placed by the Julian calendar, so Saturnalia (17 
    - `EMAIL_TO`: who receives it, separated by commas. Leave it out to send to yourself
 3. Open **Actions > Daily email > Run workflow** to send today's edition now.
 
-It then goes out every morning a little after 5 am in winter and 6 am in summer, Austin time. Change the city in `config.toml` and the hour in `.github/workflows/daily.yml`.
+It then goes out once every morning. GitHub's own timer can run hours late on a new repo, so for a fixed time start the **Daily email** workflow from an outside clock. `last-sent.txt` makes sure that only one email goes out a day. Change the city in `config.toml` and the hour in `.github/workflows/daily.yml`.
 
 ## Run it on your machine (PowerShell)
 
